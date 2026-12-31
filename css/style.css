@@ -167,6 +167,9 @@ h1 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; text-wrap: b
 .hint + .choice { margin-top: 12px; }
 .choice:last-of-type { margin-bottom: -10px; }
 
+.choice summary, .swap summary { list-style: none; cursor: pointer; }
+.choice summary::-webkit-details-marker, .swap summary::-webkit-details-marker { display: none; }
+
 .choice summary {
   display: flex;
   align-items: center;
@@ -174,11 +177,8 @@ h1 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; text-wrap: b
   min-height: 48px;
   font-size: .9375rem;
   font-weight: 600;
-  list-style: none;
-  cursor: pointer;
 }
-.choice summary::-webkit-details-marker { display: none; }
-.choice summary::after {
+.choice summary::after, .chevron {
   content: "";
   flex: none;
   width: 9px;
@@ -189,7 +189,7 @@ h1 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; text-wrap: b
   transform: rotate(45deg);
   transition: transform .15s;
 }
-.choice[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
+.choice[open] summary::after, .swap[open] .chevron { margin-top: 5px; transform: rotate(225deg); }
 .choice-value { flex: 1; min-width: 0; font-size: 1.0625rem; text-align: right; font-variant-numeric: tabular-nums; }
 .choice-value small { color: var(--muted); font-size: .8125rem; font-weight: 400; }
 .choice-body { padding: 2px 0 16px; }
@@ -240,6 +240,12 @@ h3 { margin-top: 18px; color: var(--accent); font-size: 1rem; }
 .ingredient-amount { flex: none; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ingredient-amount output { display: block; font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
 .ingredient-amount span { color: var(--muted); font-size: .875rem; }
+
+.ingredients li:has(> .swap) { border-bottom: 1px solid var(--line); }
+.swap .ingredient { border-bottom: 0; }
+.swap .segments { padding: 2px 0 14px; }
+.chevron { display: inline-block; margin: 0 0 3px 5px; }
+.swap[open] .chevron { margin: 0 0 -2px 5px; }
 
 .message { padding: 24px 0; }
 
@@ -292,7 +298,7 @@ h3 { margin-top: 18px; color: var(--accent); font-size: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .choice summary::after { transition: none; }
+  .choice summary::after, .chevron { transition: none; }
 }
 
 @media (hover: hover) {

@@ -4,7 +4,7 @@
     {
       "id": "pizza-senza-olio",
       "name": "Pizza",
-      "description": "Pizza con farina Caputo - Con impastatrice",
+      "description": "Pizza con farina Caputo",
       "image": "images/products/pizza.jpg",
       "yield": {"quantity": 2.5, "unit": ["pizza", "pizze"], "unitWeight": 245},
       "percentOf": "farina",
@@ -13,42 +13,40 @@
         {
           "ingredient": "acqua-fredda",
           "percent": 71.8,
-          "adjust": {"label": "Idratazione", "options": [60, 80, 90]}
+          "role": "hydration",
+          "options": [60, 80, 90]
         },
         {"ingredient": "farina-caputo-rossa", "percent": 100, "base": true},
-        {"ingredient": "lievito-fresco", "percent": 0.174},
+        {
+          "ingredient": "lievito-fresco",
+          "label": "Fresco",
+          "percent": 0.174,
+          "alternatives": [
+            {"ingredient": "lievito-madre", "label": "Madre", "percent": 4.55, "hydration": 7}
+          ]
+        },
         {"ingredient": "sale", "percent": 2.39}
       ]
     },
     {
       "id": "pizza-nera-integrale",
-      "name": "Nera integrale",
-      "description": "Pizza nera e integrale - Con impastatrice",
+      "name": "Pizza integrale",
+      "description": "Pizza nera e integrale",
       "image": "images/products/pizza-nera-integrale.jpg",
       "yield": {"quantity": 2.5, "unit": ["pizza", "pizze"], "unitWeight": 245},
       "percentOf": "farina",
       "tools": ["impasto"],
       "ingredients": [
-        {"ingredient": "acqua-fredda", "percent": 71.79, "adjust": {"label": "Idratazione"}},
+        {
+          "ingredient": "acqua-fredda",
+          "percent": 71.79,
+          "role": "hydration",
+          "options": [60, 80, 90]
+        },
         {"ingredient": "farina-nera-granMugnaio", "percent": 50, "base": true},
         {"ingredient": "farina-integrale-Spadoni", "percent": 50, "base": true},
         {"ingredient": "lievito-fresco", "percent": 0.174},
         {"ingredient": "sale", "percent": 2.37}
-      ]
-    },
-    {
-      "id": "pizza-con-lievito-madre",
-      "name": "Con lievito madre",
-      "description": "Pizza lievito madre",
-      "image": "images/products/pizza-lievito-madre.jpg",
-      "yield": {"quantity": 4.5, "unit": ["pizza", "pizze"], "unitWeight": 245},
-      "percentOf": "farina",
-      "tools": ["impasto"],
-      "ingredients": [
-        {"ingredient": "acqua-fredda", "percent": 78.79, "adjust": {"label": "Idratazione"}},
-        {"ingredient": "farina-caputo-rossa", "percent": 100, "base": true},
-        {"ingredient": "lievito-madre", "percent": 4.55},
-        {"ingredient": "sale", "percent": 2.26}
       ]
     },
     {
@@ -60,7 +58,7 @@
       "percentOf": "farina",
       "tools": ["impasto"],
       "ingredients": [
-        {"ingredient": "acqua-fredda", "percent": 58.82, "adjust": {"label": "Idratazione"}},
+        {"ingredient": "acqua-fredda", "percent": 58.82, "role": "hydration"},
         {"ingredient": "farina-caputo-rossa", "percent": 100, "base": true},
         {"ingredient": "lievito-fresco", "percent": 0.059},
         {"ingredient": "sale", "percent": 2.94}
@@ -68,8 +66,8 @@
     },
     {
       "id": "pizza-in-teglia",
-      "name": "Pizza in teglia",
-      "description": "In teglia con alta lievitazione",
+      "name": "In teglia",
+      "description": "Pizza in teglia con alta lievitazione",
       "image": "images/products/pizza_in_teglia.jpg",
       "yield": {"quantity": 1, "unit": ["teglia", "teglie"], "unitWeight": 830},
       "percentOf": "farina",
@@ -78,7 +76,8 @@
         {
           "ingredient": "acqua-fredda",
           "percent": 79.84,
-          "adjust": {"label": "Idratazione", "options": [60, 90]}
+          "role": "hydration",
+          "options": [60, 80, 90]
         },
         {"ingredient": "farina-caputo-rossa", "percent": 100, "base": true},
         {"ingredient": "lievito-fresco", "percent": 0.916},
@@ -87,8 +86,8 @@
     },
     {
       "id": "pizza-integrale-in-teglia",
-      "name": "Integrale",
-      "description": "Pizza in teglia con alta lievitazione",
+      "name": "In teglia integrale",
+      "description": "Pizza integrale in teglia con alta lievitazione",
       "image": "images/products/pizza_integrale_in_teglia.jpg",
       "yield": {"quantity": 1, "unit": ["teglia", "teglie"], "unitWeight": 830},
       "percentOf": "farina",
@@ -102,7 +101,8 @@
           "ingredient": "acqua",
           "phase": "Rinfresco",
           "percent": 55,
-          "adjust": {"label": "Idratazione", "options": [60, 80]}
+          "role": "hydration",
+          "options": [60, 80, 90]
         },
         {"ingredient": "zucchero", "phase": "Rinfresco", "percent": 0.35},
         {"ingredient": "sale", "phase": "Rinfresco", "percent": 2.5}
@@ -118,7 +118,7 @@
       "tools": ["impasto"],
       "ingredients": [
         {"ingredient": "mix-per-pinsa", "percent": 100, "base": true},
-        {"ingredient": "acqua-fredda", "percent": 77, "adjust": {"label": "Idratazione"}},
+        {"ingredient": "acqua-fredda", "percent": 77, "role": "hydration"},
         {"ingredient": "lievito-secco-pinsa", "percent": 0.5},
         {"ingredient": "sale", "percent": 2},
         {"ingredient": "olio", "percent": 2}
@@ -133,7 +133,7 @@
       "percentOf": "farina",
       "tools": ["impasto"],
       "ingredients": [
-        {"ingredient": "acqua", "percent": 64, "adjust": {"label": "Idratazione"}},
+        {"ingredient": "acqua", "percent": 64, "role": "hydration"},
         {"ingredient": "farina-caputo-rossa", "percent": 100, "base": true},
         {"ingredient": "lievito-fresco", "percent": 0.609},
         {"ingredient": "sale", "percent": 2.83},

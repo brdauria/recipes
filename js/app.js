@@ -8,7 +8,7 @@ let store;
 let tools;
 let chosenTools; // gruppo -> strumento scelto; resta passando da una ricetta all'altra
 let recipe;
-let state; // { quantity, weight, percents } — percents: scelte dell'utente, senza strumenti
+let state; // { quantity, weight, percents, swaps } — percents e swaps: scelte dell'utente, senza strumenti
 
 const esc = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const format = (n, decimals) =>
@@ -52,15 +52,32 @@ function markSelected(smooth) {
 
 /* ---------- Ricetta ---------- */
 
+// La riga i con l'eventuale alternativa scelta (es. lievito madre al posto del fresco).
+const currentLine = (i) => state.swaps[i] ?? recipe.ingredients[i];
+
+const nameHtml = (item, chevron) => `<b>${esc(item.name)}${chevron ? ' <i class="chevron"></i>' : ''}</b>${
+  item.description === item.name ? '' : `<span>${esc(item.description)}</span>`}`;
+
 const row = (line, kind, i) => {
   const item = store.get(line.ingredient);
-  return `
-    <li class="ingredient">
+  const content = `
       <img src="${esc(item.image)}" alt="" width="130" height="130">
-      <div class="ingredient-name"><b>${esc(item.name)}</b>${
-        item.description === item.name ? '' : `<span>${esc(item.description)}</span>`}</div>
+      <div class="ingredient-name">${nameHtml(item, line.alternatives)}</div>
       <div class="ingredient-amount"><output data-${kind}="${i}"></output>${
-        kind === 'dough' ? `<span data-percent="${i}"></span>` : ''}</div>
+        kind === 'dough' ? `<span data-percent="${i}"></span>` : ''}</div>`;
+  if (!line.alternatives) return `<li class="ingredient">${content}</li>`;
+  return `
+    <li>
+      <details class="swap" data-swap-row="${i}">
+        <summary class="ingredient">${content}</summary>
+        <div class="segments" role="radiogroup" aria-label="Scegli: ${esc(item.name)}">${
+          [line, ...line.alternatives].map((option, n) => `
+            <label>
+              <input type="radio" name="swap-${i}" value="${n}" data-swap="${i}"${n === 0 ? ' checked' : ''}>
+              <span>${valueHtml(option.label, note(option))}</span>
+            </label>`).join('')}
+        </div>
+      </details>
     </li>`;
 };
 
@@ -89,8 +106,11 @@ const choice = (label, valueAttribute, body) => `
   </details>`;
 
 const valueHtml = (value, note) => `${esc(value)}${note ? ` <small>${esc(note)}</small>` : ''}`;
-const toolNote = (tool) =>
-  (tool.hydration ? `+${tool.hydration}% acqua` : tool.weight ? `${tool.weight} g` : '');
+const note = (option) => [
+  option.percent && formatPercent(option.percent),
+  option.weight && `${option.weight} g`,
+  option.hydration && `+${option.hydration}% acqua`,
+].filter(Boolean).join(' · ');
 
 function toolControls() {
   return (recipe.tools ?? [])
@@ -101,7 +121,7 @@ function toolControls() {
             .map((tool) => `
               <label>
                 <input type="radio" name="tool-${esc(id)}" value="${esc(tool.id)}" data-tool="${esc(id)}"${tool === chosenTools.get(id) ? ' checked' : ''}>
-                <span>${valueHtml(tool.name, toolNote(tool))}</span>
+                <span>${valueHtml(tool.name, note(tool))}</span>
               </label>`)
             .join('')}
           </div>`);
@@ -109,42 +129,65 @@ function toolControls() {
     .join('');
 }
 
-// Punti di idratazione aggiunti dagli strumenti scelti per questa ricetta.
-const toolHydration = () =>
-  (recipe.tools ?? []).reduce((sum, id) => sum + (chosenTools.get(id).hydration ?? 0), 0);
+// Punti di idratazione aggiunti da ciò che si è scelto: strumenti e ingredienti alternativi.
+const extraHydration = () =>
+  [
+    ...(recipe.tools ?? []).map((id) => chosenTools.get(id)),
+    ...recipe.ingredients.map((_, i) => currentLine(i)),
+  ].reduce((sum, { hydration = 0 }) => sum + hydration, 0);
 
 // Peso di un'unità: quello della teglia scelta, se la ricetta ne usa una.
 const unitWeight = () =>
   (recipe.tools ?? []).map((id) => chosenTools.get(id).weight).find(Boolean) ?? recipe.yield.unitWeight;
 const baseWeight = () => recipe.yield.quantity * unitWeight();
 
-// Percentuali effettive: ricetta o scelta dell'utente, più l'effetto degli strumenti.
-function currentPercents() {
-  const extra = toolHydration();
-  return Object.fromEntries(recipe.ingredients.map((line, i) =>
-    [i, (state.percents[i] ?? line.percent) + (line.adjust ? extra : 0)]));
+// Percentuale consigliata: quella della ricetta, più i punti di idratazione sulla riga dell'acqua.
+const basePercent = (i) =>
+  currentLine(i).percent + (recipe.ingredients[i].role === 'hydration' ? extraHydration() : 0);
+
+// Un valore scelto dall'utente è finale: strumenti e lievito non lo cambiano.
+const currentPercents = () =>
+  Object.fromEntries(recipe.ingredients.map((_, i) => [i, state.percents[i] ?? basePercent(i)]));
+
+function hydrationControl() {
+  const i = recipe.ingredients.findIndex((line) => line.role === 'hydration' && line.options);
+  if (i < 0) return '';
+  return choice('Idratazione', `data-hydration-value="${i}"`, `
+      <div class="segments" data-hydration="${i}">${['base', ...recipe.ingredients[i].options]
+        .map((option) => `
+          <label>
+            <input type="radio" name="hydration" value="${option}"${option === 'base' ? ' checked' : ''}>
+            <span>${option === 'base' ? '<b></b><small>base</small>' : formatPercent(option)}</span>
+          </label>`)
+        .join('')}
+      </div>
+      ${fixedPercent(recipe, i, groupOf) ? `<p class="hint" data-total="${i}"></p>` : ''}`);
 }
 
-function adjustControls() {
-  return recipe.ingredients
-    .map((line, i) => {
-      if (!line.adjust?.options) return '';
-      // I pulsanti indicano il totale del gruppo, anche se è diviso in più fasi.
-      const fixed = fixedPercent(recipe, i, groupOf);
-      const base = fixed + line.percent;
-      const options = [...line.adjust.options, base].sort((a, b) => a - b);
-      return choice(line.adjust.label, `data-adjust-value="${i}"`, `
-          <div class="segments">${options
-            .map((p) => `
-              <label>
-                <input type="radio" name="adjust-${i}" value="${p}" data-adjust="${i}"${p === base ? ' checked' : ''}>
-                <span><b data-option="${p}"></b>${p === base ? '<small>base</small>' : ''}</span>
-              </label>`)
-            .join('')}
-          </div>
-          ${fixed ? `<p class="hint" data-total="${i}"></p>` : ''}`);
-    })
-    .join('');
+// I pulsanti indicano il totale, anche se l'acqua è divisa in più fasi. Quello «base» segue
+// strumenti e lievito: lo si rimette in ordine e si nasconde l'opzione con lo stesso valore.
+function updateHydration() {
+  const box = $('[data-hydration]');
+  if (!box) return;
+  const i = Number(box.dataset.hydration);
+  const fixed = fixedPercent(recipe, i, groupOf);
+  const base = fixed + basePercent(i);
+  const chosen = state.percents[i];
+  $('[data-hydration-value]').innerHTML = chosen === undefined
+    ? valueHtml(formatPercent(base), 'base') : valueHtml(formatPercent(fixed + chosen));
+
+  const valueOf = (label) => {
+    const { value } = label.querySelector('input');
+    return value === 'base' ? base : Number(value);
+  };
+  const labels = [...box.children];
+  for (const label of labels) {
+    const input = label.querySelector('input');
+    if (input.value === 'base') label.querySelector('b').textContent = formatPercent(base);
+    else label.hidden = !input.checked && formatPercent(Number(input.value)) === formatPercent(base);
+  }
+  const sorted = [...labels].sort((a, b) => valueOf(a) - valueOf(b));
+  if (sorted.some((label, n) => label !== labels[n])) box.append(...sorted);
 }
 
 function renderRecipe() {
@@ -179,7 +222,7 @@ function renderRecipe() {
       </div>
       <p class="hint" id="unit-weight"></p>
       ${toolControls()}
-      ${adjustControls()}
+      ${hydrationControl()}
       <button type="button" class="reset" id="reset">Torna alla dose base</button>
     </section>
     <section class="list" aria-label="Ingredienti">
@@ -196,22 +239,14 @@ function update(editing) {
 
   const dough = doughWeights(recipe, state.weight, currentPercents());
   dough.forEach(({ percent, amount }, i) => {
-    const item = store.get(recipe.ingredients[i].ingredient);
+    const item = store.get(currentLine(i).ingredient);
     $(`[data-dough="${i}"]`).textContent = `${format(amount, item.decimals)} ${item.unit}`;
     $(`[data-percent="${i}"]`).textContent = formatPercent(percent);
   });
-  // I pulsanti mostrano l'idratazione reale, strumento compreso.
-  main.querySelectorAll('[data-option]').forEach((label) => {
-    label.textContent = formatPercent(Number(label.dataset.option) + toolHydration());
-  });
+  updateHydration();
   main.querySelectorAll('[data-tool-value]').forEach((value) => {
     const tool = chosenTools.get(value.dataset.toolValue);
-    value.innerHTML = valueHtml(tool.name, toolNote(tool));
-  });
-  main.querySelectorAll('[data-adjust-value]').forEach((value) => {
-    const i = Number(value.dataset.adjustValue);
-    value.innerHTML = valueHtml(
-      formatPercent(fixedPercent(recipe, i, groupOf) + dough[i].percent), i in state.percents ? '' : 'base');
+    value.innerHTML = valueHtml(tool.name, note(tool));
   });
   main.querySelectorAll('[data-total]').forEach((hint) => {
     const line = recipe.ingredients[hint.dataset.total];
@@ -220,12 +255,18 @@ function update(editing) {
       (sum, { amount }, i) => (groupOf(recipe.ingredients[i]) === groupOf(line) ? sum + amount : sum), 0);
     hint.textContent = `${item.name} in totale: ${format(total, item.decimals)} ${item.unit}`;
   });
+  main.querySelectorAll('[data-swap-row]').forEach((swap) => {
+    const item = store.get(currentLine(swap.dataset.swapRow).ingredient);
+    swap.querySelector('img').src = item.image;
+    swap.querySelector('.ingredient-name').innerHTML = nameHtml(item, true);
+  });
   extraAmounts(recipe, state.weight).forEach((amount, i) => {
     const item = store.get(recipe.extras[i].ingredient);
     $(`[data-extra="${i}"]`).textContent = `${format(amount, item.decimals)} ${item.unit}`;
   });
 
-  const isBase = state.weight === baseWeight() && Object.keys(state.percents).length === 0;
+  const isBase = state.weight === baseWeight()
+    && Object.keys({ ...state.percents, ...state.swaps }).length === 0;
   $('#reset').hidden = isBase;
 }
 
@@ -245,7 +286,7 @@ function openRecipe(smooth) {
   const id = decodeURIComponent(location.hash.slice(1)) || catalog.defaultRecipe;
   recipe = catalog.recipes.find((r) => r.id === id)
     ?? catalog.recipes.find((r) => r.id === catalog.defaultRecipe);
-  state = { quantity: recipe.yield.quantity, weight: baseWeight(), percents: {} };
+  state = { quantity: recipe.yield.quantity, weight: baseWeight(), percents: {}, swaps: {} };
   renderRecipe();
   update();
   markSelected(smooth);
@@ -260,9 +301,16 @@ main.addEventListener('input', ({ target }) => {
     setQuantity(state.quantity); // un'altra teglia cambia il peso totale
     return;
   }
-  if (target.dataset.adjust) {
-    const i = Number(target.dataset.adjust);
-    if (target.defaultChecked) delete state.percents[i];
+  if (target.dataset.swap) {
+    const i = Number(target.dataset.swap);
+    if (target.defaultChecked) delete state.swaps[i];
+    else state.swaps[i] = recipe.ingredients[i].alternatives[Number(target.value) - 1];
+    update();
+    return;
+  }
+  if (target.name === 'hydration') {
+    const i = Number(target.closest('[data-hydration]').dataset.hydration);
+    if (target.value === 'base') delete state.percents[i];
     else state.percents[i] = Number(target.value) - fixedPercent(recipe, i, groupOf);
     update();
     return;
@@ -291,7 +339,8 @@ main.addEventListener('click', ({ target }) => {
   if (!button) return;
   if (button.id === 'reset') {
     state.percents = {};
-    main.querySelectorAll('[data-adjust]').forEach((input) => { input.checked = input.defaultChecked; });
+    state.swaps = {};
+    main.querySelectorAll('[name="hydration"], [data-swap]').forEach((input) => { input.checked = input.defaultChecked; });
     setQuantity(recipe.yield.quantity);
     $('#quantity').closest('.control').querySelector('button').focus({ preventScroll: true });
     return;
