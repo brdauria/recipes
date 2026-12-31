@@ -1,0 +1,189 @@
+[
+  {
+    "id": "farina-caputo-rossa",
+    "name": "Farina",
+    "description": "Farina Caputo",
+    "image": "images/flours/caputo-rossa.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "mix-per-pinsa",
+    "name": "Farina per pinsa",
+    "description": "Mix di farine per pinsa",
+    "image": "images/flours/mix-per-pinsa.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "farina-nera-granMugnaio",
+    "name": "Farina",
+    "description": "Farina Pizza Nera Gran Mugnaio",
+    "image": "images/flours/granMugnaio-farpizza-nera.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "farina-integrale-Spadoni",
+    "name": "Farina",
+    "description": "Farina Integrale Spadoni",
+    "image": "images/flours/spadoni-pane-nero-farro-e-grano-saraceno.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "farina-harimsa-fuerza",
+    "name": "Farina",
+    "description": "Farina di forza",
+    "image": "images/flours/harimsa-fuerza.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "farina-harimsa-pizza",
+    "name": "Farina",
+    "description": "Farina speciale per pizza",
+    "image": "images/flours/harimsa-pizza.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "farina-garofalo-semola",
+    "name": "Semola",
+    "description": "Semola di grano duro",
+    "image": "images/flours/garofalo-semola.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "farina-gallo-trigo",
+    "name": "Farina",
+    "description": "Farina Gallo",
+    "image": "images/flours/gallo-trigo.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "farina-gallo-reposteria",
+    "name": "Farina",
+    "description": "Farina Gallo per reposteria",
+    "image": "images/flours/gallo-reposteria.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "acqua",
+    "group": "acqua",
+    "name": "Acqua",
+    "description": "Acqua di rubinetto",
+    "image": "images/generic/acqua.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "acqua-fredda",
+    "group": "acqua",
+    "name": "Acqua",
+    "description": "Acqua fredda",
+    "image": "images/generic/acqua.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "acqua-tiepida",
+    "group": "acqua",
+    "name": "Acqua",
+    "description": "Acqua tiepida",
+    "image": "images/generic/acqua.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "lievito-fresco",
+    "name": "Lievito",
+    "description": "Lievito fresco",
+    "image": "images/yeasts/lievito-levital.jpg",
+    "unit": "g",
+    "decimals": 1
+  },
+  {
+    "id": "lievito-madre",
+    "name": "Lievito madre",
+    "description": "Lievito madre essiccato",
+    "image": "images/yeasts/lievito-molino-rossetto.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "lievito-secco-pinsa",
+    "name": "Lievito di birra secco",
+    "description": "Lievito di birra secco ideale per pinsa",
+    "image": "images/yeasts/lievito-secco-pinsa.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "sale",
+    "name": "Sale",
+    "description": "Sale da cucina fino",
+    "image": "images/generic/sale.jpg",
+    "unit": "g",
+    "decimals": 1
+  },
+  {
+    "id": "olio",
+    "name": "Olio",
+    "description": "Olio extravergine di oliva",
+    "image": "images/generic/olio.jpg",
+    "unit": "g",
+    "decimals": 1
+  },
+  {
+    "id": "patate-vecchie-a-pasta-bianca",
+    "name": "Patate",
+    "description": "Patate vecchie in pasta bianca",
+    "image": "images/generic/patate-vecchie-a-pasta-bianca.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "zucchero",
+    "name": "Zucchero",
+    "description": "Zucchero",
+    "image": "images/generic/zucchero.jpg",
+    "unit": "g",
+    "decimals": 1
+  },
+  {
+    "id": "acqua-in-pentola-a-pressione",
+    "name": "Acqua",
+    "description": "Acqua per la pentola a pressione",
+    "image": "images/generic/acqua_pentola_a_pressione.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "tempo-in-pentola-a-pressione",
+    "name": "Tempo",
+    "description": "Tempo in pentola a pressione",
+    "image": "images/generic/timer_pentola_a_pressione.jpg",
+    "unit": "min",
+    "decimals": 0
+  },
+  {
+    "id": "burro",
+    "name": "Burro",
+    "description": "Burro",
+    "image": "images/generic/burro.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "uovo",
+    "name": "Uovo",
+    "description": "Uovo intero",
+    "image": "images/generic/uovo.jpg",
+    "unit": "g",
+    "decimals": 1
+  }
+]

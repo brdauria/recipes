@@ -1,0 +1,208 @@
+{
+  "defaultRecipe": "pizza-senza-olio",
+  "recipes": [
+    {
+      "id": "pizza-senza-olio",
+      "name": "Pizza",
+      "description": "Pizza con farina Caputo - Con impastatrice",
+      "image": "images/products/pizza.jpg",
+      "yield": {"quantity": 2.5, "unit": ["pizza", "pizze"], "unitWeight": 245},
+      "percentOf": "farina",
+      "tools": ["impasto"],
+      "ingredients": [
+        {
+          "ingredient": "acqua-fredda",
+          "percent": 71.8,
+          "adjust": {"label": "Idratazione", "options": [60, 80, 90]}
+        },
+        {"ingredient": "farina-caputo-rossa", "percent": 100, "base": true},
+        {"ingredient": "lievito-fresco", "percent": 0.174},
+        {"ingredient": "sale", "percent": 2.39}
+      ]
+    },
+    {
+      "id": "pizza-nera-integrale",
+      "name": "Nera integrale",
+      "description": "Pizza nera e integrale - Con impastatrice",
+      "image": "images/products/pizza-nera-integrale.jpg",
+      "yield": {"quantity": 2.5, "unit": ["pizza", "pizze"], "unitWeight": 245},
+      "percentOf": "farina",
+      "tools": ["impasto"],
+      "ingredients": [
+        {"ingredient": "acqua-fredda", "percent": 71.79, "adjust": {"label": "Idratazione"}},
+        {"ingredient": "farina-nera-granMugnaio", "percent": 50, "base": true},
+        {"ingredient": "farina-integrale-Spadoni", "percent": 50, "base": true},
+        {"ingredient": "lievito-fresco", "percent": 0.174},
+        {"ingredient": "sale", "percent": 2.37}
+      ]
+    },
+    {
+      "id": "pizza-con-lievito-madre",
+      "name": "Con lievito madre",
+      "description": "Pizza lievito madre",
+      "image": "images/products/pizza-lievito-madre.jpg",
+      "yield": {"quantity": 4.5, "unit": ["pizza", "pizze"], "unitWeight": 245},
+      "percentOf": "farina",
+      "tools": ["impasto"],
+      "ingredients": [
+        {"ingredient": "acqua-fredda", "percent": 78.79, "adjust": {"label": "Idratazione"}},
+        {"ingredient": "farina-caputo-rossa", "percent": 100, "base": true},
+        {"ingredient": "lievito-madre", "percent": 4.55},
+        {"ingredient": "sale", "percent": 2.26}
+      ]
+    },
+    {
+      "id": "pizza-napoletana",
+      "name": "Napoletana DOC",
+      "description": "Pizza corso Pizzaiolo per un giorno (Napoli)",
+      "image": "images/products/napolitan-pizza-maker.jpg",
+      "yield": {"quantity": 5.5, "unit": ["pizza", "pizze"], "unitWeight": 250},
+      "percentOf": "farina",
+      "tools": ["impasto"],
+      "ingredients": [
+        {"ingredient": "acqua-fredda", "percent": 58.82, "adjust": {"label": "Idratazione"}},
+        {"ingredient": "farina-caputo-rossa", "percent": 100, "base": true},
+        {"ingredient": "lievito-fresco", "percent": 0.059},
+        {"ingredient": "sale", "percent": 2.94}
+      ]
+    },
+    {
+      "id": "pizza-in-teglia",
+      "name": "Pizza in teglia",
+      "description": "In teglia con alta lievitazione",
+      "image": "images/products/pizza_in_teglia.jpg",
+      "yield": {"quantity": 1, "unit": ["teglia", "teglie"], "unitWeight": 700},
+      "percentOf": "farina",
+      "tools": ["impasto"],
+      "ingredients": [
+        {
+          "ingredient": "acqua-fredda",
+          "percent": 79.84,
+          "adjust": {"label": "Idratazione", "options": [60, 90]}
+        },
+        {"ingredient": "farina-caputo-rossa", "percent": 100, "base": true},
+        {"ingredient": "lievito-fresco", "percent": 0.916},
+        {"ingredient": "sale", "percent": 2.49}
+      ]
+    },
+    {
+      "id": "pizza-integrale-in-teglia",
+      "name": "Integrale",
+      "description": "Pizza in teglia con alta lievitazione",
+      "image": "images/products/pizza_integrale_in_teglia.jpg",
+      "yield": {"quantity": 1, "unit": ["teglia", "teglie"], "unitWeight": 700},
+      "percentOf": "farina",
+      "tools": ["impasto"],
+      "ingredients": [
+        {"ingredient": "farina-caputo-rossa", "phase": "Biga", "percent": 70, "base": true},
+        {"ingredient": "acqua-fredda", "phase": "Biga", "percent": 35},
+        {"ingredient": "lievito-fresco", "phase": "Biga", "percent": 0.7},
+        {"ingredient": "farina-caputo-rossa", "phase": "Rinfresco", "percent": 30, "base": true},
+        {
+          "ingredient": "acqua",
+          "phase": "Rinfresco",
+          "percent": 55,
+          "adjust": {"label": "Idratazione", "options": [60, 80]}
+        },
+        {"ingredient": "zucchero", "phase": "Rinfresco", "percent": 0.35},
+        {"ingredient": "sale", "phase": "Rinfresco", "percent": 2.5}
+      ]
+    },
+    {
+      "id": "pinsa",
+      "name": "Pinsa",
+      "description": "Pinsa romana",
+      "image": "images/products/pinsa.jpg",
+      "yield": {"quantity": 4, "unit": ["pinsa", "pinse"], "unitWeight": 250},
+      "percentOf": "farina",
+      "tools": ["impasto"],
+      "ingredients": [
+        {"ingredient": "mix-per-pinsa", "percent": 100, "base": true},
+        {"ingredient": "acqua-fredda", "percent": 77, "adjust": {"label": "Idratazione"}},
+        {"ingredient": "lievito-secco-pinsa", "percent": 0.5},
+        {"ingredient": "sale", "percent": 2},
+        {"ingredient": "olio", "percent": 2}
+      ]
+    },
+    {
+      "id": "calzoni",
+      "name": "Calzoni",
+      "description": "Calzoni fritti",
+      "image": "images/products/calzone.jpg",
+      "yield": {"quantity": 6, "unit": ["calzone", "calzoni"], "unitWeight": 80},
+      "percentOf": "farina",
+      "tools": ["impasto"],
+      "ingredients": [
+        {"ingredient": "acqua", "percent": 64, "adjust": {"label": "Idratazione"}},
+        {"ingredient": "farina-caputo-rossa", "percent": 100, "base": true},
+        {"ingredient": "lievito-fresco", "percent": 0.609},
+        {"ingredient": "sale", "percent": 2.83},
+        {"ingredient": "olio", "percent": 2.12}
+      ]
+    },
+    {
+      "id": "cornetti",
+      "name": "Cornetti",
+      "description": "Cornetti al cioccolato",
+      "image": "images/products/cornetti.jpg",
+      "yield": {"quantity": 30, "unit": ["cornetto", "cornetti"], "unitWeight": 39.26},
+      "percentOf": "farina",
+      "ingredients": [
+        {"ingredient": "acqua", "phase": "Impasto", "percent": 55},
+        {"ingredient": "farina-harimsa-fuerza", "phase": "Impasto", "percent": 100, "base": true},
+        {"ingredient": "burro", "phase": "Impasto", "percent": 5},
+        {"ingredient": "lievito-fresco", "phase": "Impasto", "percent": 4},
+        {"ingredient": "zucchero", "phase": "Impasto", "percent": 12},
+        {"ingredient": "sale", "phase": "Impasto", "percent": 1.6},
+        {"ingredient": "burro", "phase": "Sfogliatura", "percent": 58}
+      ]
+    },
+    {
+      "id": "lagane",
+      "name": "Lagane",
+      "description": "Ricetta per le lagane",
+      "image": "images/products/lagane.jpg",
+      "source": "https://www.tavolartegusto.it/ricetta/lagane-e-ceci-la-ricetta-originale/",
+      "yield": {"quantity": 4, "unit": ["porzione", "porzioni"], "unitWeight": 125},
+      "percentOf": "farina",
+      "ingredients": [
+        {"ingredient": "acqua-tiepida", "percent": 50},
+        {"ingredient": "farina-garofalo-semola", "percent": 70, "base": true},
+        {"ingredient": "farina-caputo-rossa", "percent": 30, "base": true},
+        {"ingredient": "sale", "percent": 1}
+      ]
+    },
+    {
+      "id": "tagliatelle",
+      "name": "Tagliatelle",
+      "description": "Ricetta delle tagliatelle delle sorelle Simili",
+      "image": "images/products/tagliatelle.jpg",
+      "source": "https://cindystarblog.blogspot.com/2008/05/la-sfoglia-col-matterello.html",
+      "yield": {"quantity": 4, "unit": ["porzione", "porzioni"], "unitWeight": 123.75},
+      "percentOf": "farina",
+      "ingredients": [
+        {"ingredient": "uovo", "percent": 50},
+        {"ingredient": "farina-caputo-rossa", "percent": 100, "base": true}
+      ]
+    },
+    {
+      "id": "gnocchi-di-patate",
+      "name": "Gnocchi",
+      "description": "Ricetta degli gnocchi di patate",
+      "image": "images/products/gnocchi-di-patate.jpg",
+      "source": "https://www.tavolartegusto.it/ricetta/gnocchi-di-patate-ricetta-e-segreti-come-fare-gli-gnocchi/",
+      "yield": {"quantity": 4, "unit": ["porzione", "porzioni"], "unitWeight": 190},
+      "percentOf": "patate",
+      "ingredients": [
+        {"ingredient": "patate-vecchie-a-pasta-bianca", "percent": 100, "base": true},
+        {"ingredient": "farina-caputo-rossa", "percent": 24.17},
+        {"ingredient": "uovo", "percent": 1.67},
+        {"ingredient": "sale", "percent": 0.833}
+      ],
+      "extras": [
+        {"ingredient": "acqua-in-pentola-a-pressione", "amount": 215},
+        {"ingredient": "tempo-in-pentola-a-pressione", "amount": 12}
+      ]
+    }
+  ]
+}

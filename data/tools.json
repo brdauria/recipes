@@ -1,0 +1,12 @@
+[
+  {
+    "id": "impasto",
+    "name": "Impasto",
+    "default": "ooni",
+    "options": [
+      {"id": "a-mano", "name": "A mano"},
+      {"id": "kenwood", "name": "Kenwood", "hydration": 5},
+      {"id": "ooni", "name": "Ooni", "hydration": 10}
+    ]
+  }
+]
