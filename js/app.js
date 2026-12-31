@@ -38,8 +38,10 @@ function markSelected(smooth) {
       const item = link.getBoundingClientRect();
       const box = picker.getBoundingClientRect();
       picker.scrollBy({
-        left: item.left + item.width / 2 - (box.left + box.width / 2),
-        top: item.top + item.height / 2 - (box.top + box.height / 2),
+        left: picker.scrollWidth > picker.clientWidth
+          ? item.left + item.width / 2 - (box.left + box.width / 2) : 0,
+        top: picker.scrollHeight > picker.clientHeight
+          ? item.top + item.height / 2 - (box.top + box.height / 2) : 0,
         behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant',
       });
     } else {
