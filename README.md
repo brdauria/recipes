@@ -13,7 +13,7 @@ python3 -m http.server 8123
 - `data/recipes.json`: le ricette
 - `data/ingredients.json`: gli ingredienti (nome, foto, unità, decimali da mostrare).
   `group` unisce le varianti dello stesso ingrediente (acqua fredda, tiepida…) quando si calcola il totale
-- `data/tools.json`: gli strumenti, divisi in gruppi (per ora le impastatrici)
+- `data/tools.json`: gli strumenti, divisi in gruppi (impastatrici e teglie)
 
 ### Aggiungere una ricetta
 
@@ -48,7 +48,7 @@ python3 -m http.server 8123
   (con 35% nella biga, l'opzione 80 mette 45% nel rinfresco). Ogni opzione deve quindi
   superare la parte fissa.
   Senza `options` non compaiono pulsanti, ma la riga è comunque quella su cui agiscono gli strumenti.
-- **`tools`** (facoltativo): i gruppi di strumenti da mostrare, per esempio `["impasto"]`.
+- **`tools`** (facoltativo): i gruppi di strumenti da mostrare, per esempio `["teglia", "impasto"]`.
 - **`phase`** (facoltativo): raggruppa gli ingredienti per fase (`Biga`, `Rinfresco`).
   Lo stesso ingrediente può comparire in più fasi.
 - **`extras`** (facoltativo): quantità fuori dal peso dell'impasto, come l'acqua della pentola.
@@ -61,3 +61,11 @@ Le percentuali delle ricette sono quelle dell'impasto **a mano**. In `data/tools
 strumento può avere `hydration`: i punti di idratazione che aggiunge alla riga con `adjust`,
 a parità di peso totale (72% a mano diventa 77% con `"hydration": 5`). `default` è lo
 strumento preselezionato.
+
+Una teglia ha invece `weight`: i grammi di impasto per una teglia, che sostituiscono
+`unitWeight` della ricetta e quindi cambiano il peso totale. I pesi di Quadrata e Ooni sono
+calcolati dalla teglia del forno, in proporzione alla superficie (830 g su 40 × 32 cm
+interni, circa 0,65 g/cm²) e arrotondati a 5 g: per una pizza più alta o più sottile basta cambiarli.
+
+Ogni strumento può avere anche `description`, `image` e `size` (`length`, `width`, `depth`,
+in centimetri, misure interne): il sito per ora non li mostra.

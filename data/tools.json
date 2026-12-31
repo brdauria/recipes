@@ -4,9 +4,40 @@
     "name": "Impasto",
     "default": "ooni",
     "options": [
-      {"id": "a-mano", "name": "A mano"},
-      {"id": "kenwood", "name": "Kenwood", "hydration": 5},
-      {"id": "ooni", "name": "Ooni", "hydration": 10}
+      {"id": "a-mano", "name": "A mano", "image": "images/tools/impasto-a-mano.jpg"},
+      {"id": "kenwood", "name": "Kenwood", "image": "images/tools/impastatrice-kenwood.jpg", "hydration": 5},
+      {"id": "ooni", "name": "Ooni", "image": "images/tools/impastatrice-ooni.jpg", "hydration": 10}
+    ]
+  },
+  {
+    "id": "teglia",
+    "name": "Teglia",
+    "default": "forno",
+    "options": [
+      {
+        "id": "forno",
+        "name": "Forno",
+        "description": "Teglia smaltata del forno Ariston Indesit (C00137834)",
+        "image": "images/tools/teglia-forno.jpg",
+        "size": {"length": 40, "width": 32, "depth": 2},
+        "weight": 830
+      },
+      {
+        "id": "quadrata",
+        "name": "Quadrata",
+        "description": "Teglia quadrata in alluminio",
+        "image": "images/tools/teglia-quadrata.jpg",
+        "size": {"length": 35, "width": 35, "depth": 2.5},
+        "weight": 795
+      },
+      {
+        "id": "ooni-detroit",
+        "name": "Ooni",
+        "description": "Teglia Ooni Detroit media",
+        "image": "images/tools/teglia-ooni-detroit.jpg",
+        "size": {"length": 32, "width": 24, "depth": 5.9},
+        "weight": 500
+      }
     ]
   }
 ]

@@ -1,4 +1,4 @@
-import { standardWeight, doughWeights, extraAmounts, fixedPercent } from './dose.js';
+import { doughWeights, extraAmounts, fixedPercent } from './dose.js';
 
 const picker = document.getElementById('picker');
 const main = document.getElementById('recipe');
@@ -89,7 +89,8 @@ const choice = (label, valueAttribute, body) => `
   </details>`;
 
 const valueHtml = (value, note) => `${esc(value)}${note ? ` <small>${esc(note)}</small>` : ''}`;
-const toolNote = (tool) => (tool.hydration ? `+${tool.hydration}% acqua` : '');
+const toolNote = (tool) =>
+  (tool.hydration ? `+${tool.hydration}% acqua` : tool.weight ? `${tool.weight} g` : '');
 
 function toolControls() {
   return (recipe.tools ?? [])
@@ -111,6 +112,11 @@ function toolControls() {
 // Punti di idratazione aggiunti dagli strumenti scelti per questa ricetta.
 const toolHydration = () =>
   (recipe.tools ?? []).reduce((sum, id) => sum + (chosenTools.get(id).hydration ?? 0), 0);
+
+// Peso di un'unità: quello della teglia scelta, se la ricetta ne usa una.
+const unitWeight = () =>
+  (recipe.tools ?? []).map((id) => chosenTools.get(id).weight).find(Boolean) ?? recipe.yield.unitWeight;
+const baseWeight = () => recipe.yield.quantity * unitWeight();
 
 // Percentuali effettive: ricetta o scelta dell'utente, più l'effetto degli strumenti.
 function currentPercents() {
@@ -142,7 +148,7 @@ function adjustControls() {
 }
 
 function renderRecipe() {
-  const [one, many] = recipe.yield.unit;
+  const [, many] = recipe.yield.unit;
   document.title = `${recipe.name} · Le ricette di Bernardo`;
   main.innerHTML = `
     <header class="recipe-head">
@@ -171,7 +177,7 @@ function renderRecipe() {
           </div>
         </div>
       </div>
-      <p class="hint">${format(recipe.yield.unitWeight, 1)} g per ${esc(one)}</p>
+      <p class="hint" id="unit-weight"></p>
       ${toolControls()}
       ${adjustControls()}
       <button type="button" class="reset" id="reset">Torna alla dose base</button>
@@ -186,6 +192,7 @@ function renderRecipe() {
 function update(editing) {
   if (editing !== 'quantity') $('#quantity').value = format(state.quantity, 1);
   if (editing !== 'weight') $('#weight').value = format(state.weight, 0);
+  $('#unit-weight').textContent = `${format(unitWeight(), 1)} g per ${recipe.yield.unit[0]}`;
 
   const dough = doughWeights(recipe, state.weight, currentPercents());
   dough.forEach(({ percent, amount }, i) => {
@@ -218,19 +225,19 @@ function update(editing) {
     $(`[data-extra="${i}"]`).textContent = `${format(amount, item.decimals)} ${item.unit}`;
   });
 
-  const isBase = state.weight === standardWeight(recipe) && Object.keys(state.percents).length === 0;
+  const isBase = state.weight === baseWeight() && Object.keys(state.percents).length === 0;
   $('#reset').hidden = isBase;
 }
 
 function setQuantity(quantity, editing) {
   state.quantity = quantity;
-  state.weight = quantity * recipe.yield.unitWeight;
+  state.weight = quantity * unitWeight();
   update(editing);
 }
 
 function setWeight(weight, editing) {
   state.weight = weight;
-  state.quantity = weight / recipe.yield.unitWeight;
+  state.quantity = weight / unitWeight();
   update(editing);
 }
 
@@ -238,7 +245,7 @@ function openRecipe(smooth) {
   const id = decodeURIComponent(location.hash.slice(1)) || catalog.defaultRecipe;
   recipe = catalog.recipes.find((r) => r.id === id)
     ?? catalog.recipes.find((r) => r.id === catalog.defaultRecipe);
-  state = { quantity: recipe.yield.quantity, weight: standardWeight(recipe), percents: {} };
+  state = { quantity: recipe.yield.quantity, weight: baseWeight(), percents: {} };
   renderRecipe();
   update();
   markSelected(smooth);
@@ -250,7 +257,7 @@ main.addEventListener('input', ({ target }) => {
   if (target.dataset.tool) {
     const group = tools.get(target.dataset.tool);
     chosenTools.set(group.id, group.options.find((tool) => tool.id === target.value));
-    update();
+    setQuantity(state.quantity); // un'altra teglia cambia il peso totale
     return;
   }
   if (target.dataset.adjust) {

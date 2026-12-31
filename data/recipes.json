@@ -71,9 +71,9 @@
       "name": "Pizza in teglia",
       "description": "In teglia con alta lievitazione",
       "image": "images/products/pizza_in_teglia.jpg",
-      "yield": {"quantity": 1, "unit": ["teglia", "teglie"], "unitWeight": 700},
+      "yield": {"quantity": 1, "unit": ["teglia", "teglie"], "unitWeight": 830},
       "percentOf": "farina",
-      "tools": ["impasto"],
+      "tools": ["teglia", "impasto"],
       "ingredients": [
         {
           "ingredient": "acqua-fredda",
@@ -90,9 +90,9 @@
       "name": "Integrale",
       "description": "Pizza in teglia con alta lievitazione",
       "image": "images/products/pizza_integrale_in_teglia.jpg",
-      "yield": {"quantity": 1, "unit": ["teglia", "teglie"], "unitWeight": 700},
+      "yield": {"quantity": 1, "unit": ["teglia", "teglie"], "unitWeight": 830},
       "percentOf": "farina",
-      "tools": ["impasto"],
+      "tools": ["teglia", "impasto"],
       "ingredients": [
         {"ingredient": "farina-caputo-rossa", "phase": "Biga", "percent": 70, "base": true},
         {"ingredient": "acqua-fredda", "phase": "Biga", "percent": 35},
