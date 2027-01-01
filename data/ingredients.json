@@ -179,6 +179,22 @@
     "decimals": 0
   },
   {
+    "id": "burro-vipiteno",
+    "name": "Burro Sterzing Vipiteno",
+    "description": "Burro altoatesino da panna di centrifuga",
+    "image": "images/generic/burro-vipiteno.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "burro-occelli",
+    "name": "Burro Beppino Occelli",
+    "description": "Burro piemontese da panna di centrifuga",
+    "image": "images/generic/burro-occelli.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
     "id": "uovo",
     "name": "Uovo",
     "description": "Uovo intero",

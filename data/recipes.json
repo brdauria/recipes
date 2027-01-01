@@ -145,16 +145,16 @@
       "name": "Cornetti",
       "description": "Cornetti al cioccolato",
       "image": "images/products/cornetti.jpg",
-      "yield": {"quantity": 30, "unit": ["cornetto", "cornetti"], "unitWeight": 39.26},
+      "yield": {"quantity": 15, "unit": ["cornetto", "cornetti"], "unitWeight": 39.26},
       "percentOf": "farina",
       "ingredients": [
-        {"ingredient": "acqua", "phase": "Impasto", "percent": 55},
-        {"ingredient": "farina-harimsa-fuerza", "phase": "Impasto", "percent": 100, "base": true},
-        {"ingredient": "burro", "phase": "Impasto", "percent": 5},
-        {"ingredient": "lievito-fresco", "phase": "Impasto", "percent": 4},
-        {"ingredient": "zucchero", "phase": "Impasto", "percent": 12},
-        {"ingredient": "sale", "phase": "Impasto", "percent": 1.6},
-        {"ingredient": "burro", "phase": "Sfogliatura", "percent": 58}
+        {"ingredient": "acqua", "phase": "Pastello", "percent": 55},
+        {"ingredient": "farina-harimsa-fuerza", "phase": "Pastello", "percent": 100, "base": true},
+        {"ingredient": "burro-vipiteno", "phase": "Pastello", "percent": 5},
+        {"ingredient": "lievito-fresco", "phase": "Pastello", "percent": 4},
+        {"ingredient": "zucchero", "phase": "Pastello", "percent": 12},
+        {"ingredient": "sale", "phase": "Pastello", "percent": 1.6},
+        {"ingredient": "burro-vipiteno", "phase": "Panetto", "percent": 58}
       ]
     },
     {
@@ -171,10 +171,10 @@
         {"ingredient": "uovo", "phase": "Pastello", "percent": 30},
         {"ingredient": "miele", "phase": "Pastello", "percent": 1.6},
         {"ingredient": "latte", "phase": "Pastello", "percent": 25},
-        {"ingredient": "burro", "phase": "Pastello", "percent": 20},
+        {"ingredient": "burro-vipiteno", "phase": "Pastello", "percent": 20},
         {"ingredient": "sale", "phase": "Pastello", "percent": 1.8},
         {"ingredient": "buccia-arancia", "phase": "Pastello", "percent": 1},
-        {"ingredient": "burro", "phase": "Panetto", "percent": 50}
+        {"ingredient": "burro-vipiteno", "phase": "Panetto", "percent": 50}
       ],
       "extras": [{"ingredient": "bacca-vaniglia", "phase": "Pastello", "amount": 0.5}]
     },

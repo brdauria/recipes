@@ -86,3 +86,13 @@ interni, circa 0,65 g/cm²) e arrotondati a 5 g: per una pizza più alta o più 
 
 Ogni strumento può avere anche `description`, `image` e `size` (`length`, `width`, `depth`,
 in centimetri, misure interne): il sito per ora non li mostra.
+
+## Crediti delle immagini
+
+- Cornetti all'italiana e uovo: foto CC0 di personalgraphic.official
+  ([cornetto](https://www.flickr.com/photos/198895458@N04/53097224506),
+  [uovo](https://www.flickr.com/photos/198895458@N04/53097625440)).
+- Burro Sterzing Vipiteno e Burro Beppino Occelli: foto da Open Food Facts, adattate, licenza
+  [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.it)
+  ([Vipiteno](https://world.openfoodfacts.org/product/80115748),
+  [Occelli](https://world.openfoodfacts.org/product/8000239000002)).
