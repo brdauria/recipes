@@ -161,7 +161,7 @@
       "id": "cornetti-italiana",
       "name": "Cornetti all'italiana",
       "description": "Ricetta del corso di pasticceria",
-      "image": "images/products/cornetti.jpg",
+      "image": "images/products/cornetti-italiana.jpg",
       "yield": {"quantity": 8, "unit": ["cornetto", "cornetti"], "unitWeight": 77.125},
       "percentOf": "farina",
       "ingredients": [
