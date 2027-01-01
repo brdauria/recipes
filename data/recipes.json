@@ -158,6 +158,27 @@
       ]
     },
     {
+      "id": "cornetti-italiana",
+      "name": "Cornetti all'italiana",
+      "description": "Ricetta del corso di pasticceria",
+      "image": "images/products/cornetti.jpg",
+      "yield": {"quantity": 8, "unit": ["cornetto", "cornetti"], "unitWeight": 77.125},
+      "percentOf": "farina",
+      "ingredients": [
+        {"ingredient": "farina-00-w350", "phase": "Pastello", "percent": 100, "base": true},
+        {"ingredient": "lievito-fresco", "phase": "Pastello", "percent": 2.4},
+        {"ingredient": "zucchero", "phase": "Pastello", "percent": 15},
+        {"ingredient": "uovo", "phase": "Pastello", "percent": 30},
+        {"ingredient": "miele", "phase": "Pastello", "percent": 1.6},
+        {"ingredient": "latte", "phase": "Pastello", "percent": 25},
+        {"ingredient": "burro", "phase": "Pastello", "percent": 20},
+        {"ingredient": "sale", "phase": "Pastello", "percent": 1.8},
+        {"ingredient": "buccia-arancia", "phase": "Pastello", "percent": 1},
+        {"ingredient": "burro", "phase": "Panetto", "percent": 50}
+      ],
+      "extras": [{"ingredient": "bacca-vaniglia", "phase": "Pastello", "amount": 0.5}]
+    },
+    {
       "id": "lagane",
       "name": "Lagane",
       "description": "Ricetta per le lagane",

@@ -83,19 +83,12 @@ const row = (line, kind, i) => {
 
 function ingredientSections() {
   const phases = new Map();
-  recipe.ingredients.forEach((line, i) => {
-    const phase = line.phase ?? '';
-    phases.set(phase, (phases.get(phase) ?? '') + row(line, 'dough', i));
-  });
-  let html = '';
-  for (const [phase, rows] of phases) {
-    html += `${phase ? `<h3>${esc(phase)}</h3>` : ''}<ul class="ingredients">${rows}</ul>`;
-  }
-  if (recipe.extras) {
-    html += `<h3>Fuori dall’impasto</h3>
-      <ul class="ingredients">${recipe.extras.map((line, i) => row(line, 'extra', i)).join('')}</ul>`;
-  }
-  return html;
+  const add = (phase, html) => phases.set(phase, (phases.get(phase) ?? '') + html);
+  recipe.ingredients.forEach((line, i) => add(line.phase ?? '', row(line, 'dough', i)));
+  // Gli extra senza fase, come l'acqua della pentola, hanno una sezione a parte.
+  recipe.extras?.forEach((line, i) => add(line.phase ?? 'Fuori dall’impasto', row(line, 'extra', i)));
+  return [...phases].map(([phase, rows]) =>
+    `${phase ? `<h3>${esc(phase)}</h3>` : ''}<ul class="ingredients">${rows}</ul>`).join('');
 }
 
 // Riga chiusa con la scelta attuale; aprendola compaiono i pulsanti.

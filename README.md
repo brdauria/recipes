@@ -68,7 +68,8 @@ python3 -m http.server 8123
 - **`phase`** (facoltativo): raggruppa gli ingredienti per fase (`Biga`, `Rinfresco`).
   Lo stesso ingrediente può comparire in più fasi.
 - **`extras`** (facoltativo): quantità fuori dal peso dell'impasto, come l'acqua della pentola.
-  `amount` è riferito alla dose standard.
+  `amount` è riferito alla dose standard. Con `phase` compaiono in quella fase (una bacca di vaniglia),
+  altrimenti in una sezione a parte.
 - **`source`** (facoltativo): link alla ricetta originale.
 
 ### Strumenti

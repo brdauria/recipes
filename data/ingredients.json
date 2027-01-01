@@ -185,5 +185,45 @@
     "image": "images/generic/uovo.jpg",
     "unit": "g",
     "decimals": 1
+  },
+  {
+    "id": "farina-00-w350",
+    "name": "Farina",
+    "description": "Farina 00 W 350",
+    "image": "images/flours/farina-00-w350.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "latte",
+    "name": "Latte",
+    "description": "Latte fresco intero",
+    "image": "images/generic/latte.jpg",
+    "unit": "g",
+    "decimals": 0
+  },
+  {
+    "id": "miele",
+    "name": "Miele",
+    "description": "Miele",
+    "image": "images/generic/miele.jpg",
+    "unit": "g",
+    "decimals": 1
+  },
+  {
+    "id": "buccia-arancia",
+    "name": "Arancia",
+    "description": "Buccia d'arancia",
+    "image": "images/generic/buccia-arancia.jpg",
+    "unit": "g",
+    "decimals": 1
+  },
+  {
+    "id": "bacca-vaniglia",
+    "name": "Vaniglia",
+    "description": "Bacca di vaniglia",
+    "image": "images/generic/vaniglia.jpg",
+    "unit": "pz",
+    "decimals": 1
   }
 ]
